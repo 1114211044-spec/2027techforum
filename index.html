@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 FUTURE TECH FORUM｜未來科技論壇</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080d1c;
+  --cyan: #62e5ef;
+  --purple: #9a7cff;
+  --muted: #9ba9c2;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #fff;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+.navbar {
+  background: rgba(8,13,28,.95);
+  border-bottom: 1px solid #26344d;
+  padding: 16px 0;
+}
+
+.navbar-brand {
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.nav-link {
+  color: #c5d0e5 !important;
+  margin-left: 12px;
+}
+
+.nav-link:hover {
+  color: var(--cyan) !important;
+}
+
+.logo {
+  color: var(--cyan);
+}
+
+.btn-main {
+  background: linear-gradient(100deg,var(--cyan),#a1a1ff);
+  color: #07101e;
+  border: none;
+  font-weight: bold;
+  padding: 12px 25px;
+  border-radius: 8px;
+}
+
+.btn-main:hover {
+  background: #fff;
+  color: #111;
+}
+
+.hero {
+  min-height: 760px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 80% 40%,rgba(110,90,255,.3),transparent 35%),
+    linear-gradient(135deg,#080d1c,#111b38);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size: 50px 50px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-label {
+  color: var(--cyan);
+  letter-spacing: 4px;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(55px,8vw,100px);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.gradient {
+  background: linear-gradient(90deg,var(--cyan),#a68aff);
+  color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  color: #b4c1d8;
+  line-height: 2;
+  font-size: 17px;
+  margin-top: 25px;
+}
+
+.hero-info {
+  margin-top: 60px;
+  border-top: 1px solid #34415b;
+  padding-top: 25px;
+}
+
+.hero-info small {
+  color: var(--cyan);
+  letter-spacing: 2px;
+}
+
+.hero-info h6 {
+  margin-top: 10px;
+}
+
+section {
+  padding: 100px 0;
+}
+
+.section-label {
+  color: var(--cyan);
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: clamp(32px,5vw,55px);
+  font-weight: 900;
+  line-height: 1.4;
+  margin-bottom: 25px;
+}
+
+.section-desc {
+  color: var(--muted);
+  line-height: 2;
+}
+
+.about {
+  background: #0b1223;
+}
+
+.feature-card {
+  height: 100%;
+  padding: 35px;
+  border: 1px solid #293751;
+  background: linear-gradient(145deg,#15213a,#0d1629);
+  border-radius: 15px;
+  transition: .3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--cyan);
+}
+
+.feature-card i {
+  font-size: 38px;
+  color: var(--cyan);
+  display: block;
+  margin-bottom: 25px;
+}
+
+.feature-card h4 {
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.agenda {
+  background: #080d1c;
+}
+
+.agenda-item {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 25px 10px;
+  border-bottom: 1px solid #26344d;
+}
+
+.agenda-time {
+  color: var(--cyan);
+  font-weight: bold;
+  min-width: 110px;
+}
+
+.agenda-item i {
+  color: #a99aff;
+  font-size: 25px;
+}
+
+.agenda-item h5 {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.agenda-item p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 13px;
+}
+
+.speakers {
+  background: #0b1223;
+}
+
+.speaker-card {
+  background: #121e34;
+  border: 1px solid #293751;
+  border-radius: 15px;
+  overflow: hidden;
+  height: 100%;
+  transition: .3s;
+}
+
+.speaker-card:hover {
+  transform: translateY(-8px);
+}
+
+.speaker-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.speaker-info {
+  padding: 25px;
+}
+
+.speaker-info small {
+  color: var(--cyan);
+  letter-spacing: 2px;
+}
+
+.speaker-info h4 {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.speaker-info p {
+  color: var(--muted);
+}
+
+.speaker-topic {
+  border-top: 1px solid #34415b;
+  padding-top: 15px;
+  font-size: 14px;
+}
+
+.venue {
+  background:
+    radial-gradient(circle at 10% 90%,rgba(110,90,255,.15),transparent 40%),
+    #080d1c;
+}
+
+.venue-card {
+  background: linear-gradient(145deg,#15213a,#0d1629);
+  border: 1px solid #293751;
+  padding: 40px;
+  border-radius: 15px;
+  height: 100%;
+}
+
+.venue-date {
+  font-size: 75px;
+  font-weight: 900;
+  color: var(--cyan);
+}
+
+.venue-card p {
+  color: var(--muted);
+  line-height: 2;
+}
+
+.venue-card i {
+  color: var(--cyan);
+  margin-right: 10px;
+}
+
+.contact {
+  background: #0b1223;
+}
+
+.contact-form {
+  background: #121e34;
+  padding: 35px;
+  border-radius: 15px;
+  border: 1px solid #293751;
+}
+
+.form-control,
+.form-select {
+  background: #0b1427;
+  color: white;
+  border: 1px solid #34415b;
+  padding: 13px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: #0b1427;
+  color: white;
+  border-color: var(--cyan);
+  box-shadow: none;
+}
+
+.form-control::placeholder {
+  color: #8190aa;
+}
+
+.form-label {
+  color: #d8e2f5;
+  margin-bottom: 10px;
+}
+
+footer {
+  background: #070b16;
+  padding: 30px 0;
+  border-top: 1px solid #26344d;
+  color: #8492aa;
+  font-size: 13px;
+}
+
+@media(max-width:768px) {
+  .hero {
+    min-height: 700px;
+  }
+
+  section {
+    padding: 75px 0;
+  }
+
+  .agenda-item {
+    gap: 12px;
+  }
+
+  .agenda-time {
+    min-width: 75px;
+    font-size: 13px;
+  }
+
+  .speaker-card img {
+    height: 350px;
+  }
+
+  .venue-date {
+    font-size: 55px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 導覽列 -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+
+<a class="navbar-brand" href="#home">
+<span class="logo">F.</span> FUTURE TECH
+</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+
+<li class="nav-item"><a class="nav-link" href="#about">關於論壇</a></li>
+<li class="nav-item"><a class="nav-link" href="#agenda">活動議程</a></li>
+<li class="nav-item"><a class="nav-link" href="#speakers">講者介紹</a></li>
+<li class="nav-item"><a class="nav-link" href="#venue">活動資訊</a></li>
+<li class="nav-item ms-lg-3">
+<a class="btn btn-main" href="#contact">立即報名</a>
+</li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- 首頁 -->
+<header class="hero" id="home">
+<div class="container hero-content">
+
+<div class="hero-label">
+2027 INTERNATIONAL TECHNOLOGY FORUM
+</div>
+
+<h1>
+想像未來<br>
+<span class="gradient">現在開始。</span>
+</h1>
+
+<p>
+連結創新思維，探索科技的無限可能。<br>
+與跨領域先行者，一起定義下一個科技時代。
+</p>
+
+<a href="#contact" class="btn btn-main mt-3">
+加入未來行列 <i class="bi bi-arrow-right"></i>
+</a>
+
+<div class="row hero-info g-4">
+
+<div class="col-6 col-md-3">
+<small>DATE</small>
+<h6>NOV 12–13, 2027</h6>
+</div>
+
+<div class="col-6 col-md-3">
+<small>LOCATION</small>
+<h6>TAIPEI, TAIWAN</h6>
+</div>
+
+<div class="col-6 col-md-3">
+<small>FORMAT</small>
+<h6>IN-PERSON EVENT</h6>
+</div>
+
+<div class="col-6 col-md-3">
+<small>FOCUS</small>
+<h6>AI · FUTURE · IMPACT</h6>
+</div>
+
+</div>
+</div>
+</header>
+
+<!-- 關於論壇 -->
+<section class="about" id="about">
+<div class="container">
+
+<div class="section-label">01 / ABOUT</div>
+
+<div class="row align-items-center mb-5">
+
+<div class="col-lg-7">
+<h2 class="section-title">
+科技不只是工具，<br>
+<span class="gradient">更是改變世界的起點。</span>
+</h2>
+</div>
+
+<div class="col-lg-5">
+<p class="section-desc">
+2027 未來科技論壇集結創作者、研究者與產業領袖，
+從人工智慧、永續創新到人機互動，
+分享科技發展的最新趨勢，激發更多跨領域合作。
+</p>
+</div>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="feature-card">
+<i class="bi bi-cpu"></i>
+<h4>AI × 智慧未來</h4>
+<p>理解生成式 AI 與智慧科技，掌握下一波創新趨勢。</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="feature-card">
+<i class="bi bi-leaf"></i>
+<h4>永續 × 科技影響力</h4>
+<p>以科技回應環境挑戰，打造更有韌性的未來。</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="feature-card">
+<i class="bi bi-bezier2"></i>
+<h4>跨域 × 創新思維</h4>
+<p>讓不同領域的觀點相遇，創造更多創新可能。</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- 活動議程 -->
+<section class="agenda" id="agenda">
+<div class="container">
+
+<div class="section-label">02 / AGENDA</div>
+
+<h2 class="section-title">
+兩天，打開<br>
+<span class="gradient">無限種未來。</span>
+</h2>
+
+<div class="mt-5">
+
+<div class="agenda-item">
+<div class="agenda-time">09:00–09:30</div>
+<i class="bi bi-cup-hot"></i>
+<div>
+<h5>報到與交流</h5>
+<p>Check-in & Networking</p>
+</div>
+</div>
+
+<div class="agenda-item">
+<div class="agenda-time">09:30–10:00</div>
+<i class="bi bi-megaphone"></i>
+<div>
+<h5>開幕致詞</h5>
+<p>Opening Remarks</p>
+</div>
+</div>
+
+<div class="agenda-item">
+<div class="agenda-time">10:00–11:00</div>
+<i class="bi bi-cpu"></i>
+<div>
+<h5>生成式 AI 的下一個十年</h5>
+<p>Keynote · 林以安</p>
+</div>
+</div>
+
+<div class="agenda-item">
+<div class="agenda-time">11:00–11:20</div>
+<i class="bi bi-cup-hot"></i>
+<div>
+<h5>中場交流</h5>
+<p>Coffee Break</p>
+</div>
+</div>
+
+<div class="agenda-item">
+<div class="agenda-time">11:20–12:10</div>
+<i class="bi bi-globe"></i>
+<div>
+<h5>科技如何讓地球更好</h5>
+<p>Talk · 陳思妤</p>
+</div>
+</div>
+
+<div class="agenda-item">
+<div class="agenda-time">13:30–14:20</div>
+<i class="bi bi-person-arms-up"></i>
+<div>
+<h5>重新想像人與科技的關係</h5>
+<p>Talk · 王子謙</p>
+</div>
+</div>
+
+<div class="agenda-item">
+<div class="agenda-time">14:30–15:30</div>
+<i class="bi bi-chat-dots"></i>
+<div>
+<h5>未來科技：跨域對談</h5>
+<p>Panel Discussion</p>
+</div>
+</div>
+
+<div class="agenda-item">
+<div class="agenda-time">15:30–16:00</div>
+<i class="bi bi-stars"></i>
+<div>
+<h5>閉幕與自由交流</h5>
+<p>Closing & Networking</p>
+</div>
+</div>
+
+</div>
+
+<p class="section-desc mt-4">
+※ 以上為課堂展示用示範議程。
+</p>
+
+</div>
+</section>
+
+<!-- 講者介紹 -->
+<section class="speakers" id="speakers">
+<div class="container">
+
+<div class="section-label">03 / SPEAKERS</div>
+
+<h2 class="section-title">
+讓想法領先，<br>
+<span class="gradient">讓對話發生。</span>
+</h2>
+
+<div class="row g-4 mt-4">
+
+<div class="col-md-4">
+<div class="speaker-card">
+<img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800" alt="林以安講者照片">
+<div class="speaker-info">
+<small>NEXTMIND LAB</small>
+<h4>林以安</h4>
+<p>AI 研究科學家</p>
+<div class="speaker-topic">生成式 AI 的下一個十年</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="speaker-card">
+<img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800" alt="陳思妤講者照片">
+<div class="speaker-info">
+<small>GREEN FUTURE</small>
+<h4>陳思妤</h4>
+<p>永續科技策略長</p>
+<div class="speaker-topic">科技如何讓地球更好</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="speaker-card">
+<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800" alt="王子謙講者照片">
+<div class="speaker-info">
+<small>FUTURE INTERFACE</small>
+<h4>王子謙</h4>
+<p>人機互動設計總監</p>
+<div class="speaker-topic">重新想像人與科技的關係</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<p class="section-desc mt-4">
+※ 講者姓名及職稱為課堂展示用虛構資料。
+</p>
+
+</div>
+</section>
+
+<!-- 活動資訊 -->
+<section class="venue" id="venue">
+<div class="container">
+
+<div class="section-label">04 / EVENT INFO</div>
+
+<h2 class="section-title">
+把未來，排進你的行事曆。
+</h2>
+
+<div class="row g-4 mt-4">
+
+<div class="col-lg-7">
+<div class="venue-card">
+
+<div class="section-label">SAVE THE DATE</div>
+
+<div class="venue-date">12 — 13</div>
+<h5>NOVEMBER 2027</h5>
+
+<hr class="border-secondary my-4">
+
+<p>
+<i class="bi bi-geo-alt"></i>
+<strong>台北南港展覽館</strong><br>
+台北市南港區經貿二路 1 號（示範場地）
+</p>
+
+<p>
+<i class="bi bi-clock"></i>
+<strong>09:00 — 17:00</strong><br>
+兩日活動，08:30 開放報到
+</p>
+
+<p>
+<i class="bi bi-train-front"></i>
+<strong>交通方式</strong><br>
+搭乘捷運至南港展覽館站，步行即可抵達。
+</p>
+
+</div>
+</div>
+
+<div class="col-lg-5">
+<div class="venue-card">
+
+<div class="section-label">YOUR NEXT STEP</div>
+
+<h2 class="section-title mt-4">
+讓好奇心<br>帶你走得更遠。
+</h2>
+
+<p>和我們一起探索科技的下一個篇章。</p>
+
+<div class="venue-date">FREE</div>
+
+<p>免費參與・採預先報名</p>
+
+<a href="#contact" class="btn btn-main w-100">
+前往報名 <i class="bi bi-arrow-right"></i>
+</a>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- 報名表單 -->
+<section class="contact" id="contact">
+<div class="container">
+
+<div class="row g-5">
+
+<div class="col-lg-5">
+
+<div class="section-label">05 / CONTACT</div>
+
+<h2 class="section-title">
+下一個未來，<br>
+<span class="gradient">有你一起。</span>
+</h2>
+
+<p class="section-desc">
+填寫以下資訊，完成論壇報名意願登記。
+期待在現場與你相見！
+</p>
+
+<p class="mt-5">
+<i class="bi bi-envelope logo"></i>
+hello@futuretechforum.example
+</p>
+
+</div>
+
+<div class="col-lg-7">
+
+<form class="contact-form" id="signupForm">
+
+<div class="mb-3">
+<label class="form-label" for="name">姓名 NAME</label>
+<input type="text" class="form-control" id="name" placeholder="請輸入姓名" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label" for="email">電子郵件 EMAIL</label>
+<input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label" for="interest">感興趣的主題</label>
+<select class="form-select" id="interest" required>
+<option value="">請選擇主題</option>
+<option>人工智慧與生成式 AI</option>
+<option>永續科技</option>
+<option>人機互動與設計</option>
+<option>跨域創新</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label class="form-label" for="message">想說的話</label>
+<textarea class="form-control" id="message" rows="4" placeholder="期待在論壇中交流……"></textarea>
+</div>
+
+<div class="form-check mb-4">
+<input class="form-check-input" type="checkbox" id="agree" required>
+<label class="form-check-label" for="agree">
+我同意主辦單位使用上述資料聯繫活動相關事宜。
+</label>
+</div>
+
+<button type="submit" class="btn btn-main w-100">
+送出報名意願 <i class="bi bi-arrow-up-right"></i>
+</button>
+
+<div id="result" class="mt-3" style="color:#62e5ef;"></div>
+
+<p class="section-desc mt-3" style="font-size:12px;">
+※ 此為前端展示表單，不會實際儲存或傳送資料。
+</p>
+
+</form>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- 頁尾 -->
+<footer>
+<div class="container d-flex flex-wrap justify-content-between gap-3">
+<strong class="text-white">FUTURE TECH FORUM</strong>
+<span>© 2027 FUTURE TECH FORUM. CLASS PROJECT DEMO.</span>
+<a href="#home" style="color:#62e5ef;text-decoration:none;">BACK TO TOP ↑</a>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value;
+
+  document.getElementById("result").textContent =
+    "謝謝 " + name + "！已完成報名意願展示。";
+
+  this.reset();
+});
+
+// 手機版點擊導覽後自動收合
+document.querySelectorAll(".navbar-nav .nav-link, .navbar-nav .btn").forEach(link => {
+  link.addEventListener("click", () => {
+    const menu = document.getElementById("menu");
+    if (menu.classList.contains("show")) {
+      bootstrap.Collapse.getOrCreateInstance(menu).hide();
+    }
+  });
+});
+</script>
+
+</body>
+</html>
